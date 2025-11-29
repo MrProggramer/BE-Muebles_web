@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Categoria {
+  id          String   @id @default(uuid())
+  nombre      String   @unique
+  descripcion String
+  icono       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Producto {
+  id          String   @id @default(uuid())
+  nombre      String
+  descripcion String   @db.Text
+  precio      Float
+  precioAnterior Float?  // Para mostrar descuentos
+  categoria   String
+  subcategoria String?
+  marca       String?
+  material    String?
+  color       String?
+  dimensiones String?  // Ej: "200x90x80 cm"
+  peso        Float?
+  stock       Int      @default(0)
+  imagenes    String[] // Array de URLs de imágenes
+  destacado   Boolean  @default(false)
+  enOferta    Boolean  @default(false)
+  nuevo       Boolean  @default(false)
+  activo      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([categoria])
+  @@index([enOferta])
+  @@index([destacado])
+  @@index([nuevo])
+}
+
